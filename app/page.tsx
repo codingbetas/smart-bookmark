@@ -98,9 +98,16 @@ export default function Home() {
     await supabase.from("bookmarks").delete().eq("id", id)
   }
 
-  const loginWithGoogle = async () => {
-    await supabase.auth.signInWithOAuth({ provider: "google" })
-  }
+ const loginWithGoogle = async () => {
+  await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: typeof window !== "undefined"
+        ? window.location.origin
+        : undefined,
+    },
+  })
+}
 
   const logout = async () => {
     await supabase.auth.signOut()
